@@ -3,17 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wood Tour: 3D Block Puzzle - Official Game Site</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🪵</text></svg>">
+    <title>GameBrand - Official Game Studio</title>
+    <meta name="description" content="GameBrand official indie game studio portal featuring Passwordle: Vault Cracker and Wood Tour: 3D Block Puzzle.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
     <style>
         :root {
-            --primary: #e67e22;
-            --primary-dark: #d35400;
-            --bg-dark: #1a1614;
-            --card-bg: #27211d;
-            --text-light: #f5f0eb;
-            --text-muted: #b8aba0;
-            --gold: #f1c40f;
+            --bg-dark: #0f1218;
+            --card-bg: #181d27;
+            --card-border: #283040;
+            --text-light: #f3f5f9;
+            --text-muted: #9ba6b8;
+            --gold: #f59e0b;
+            --gold-glow: rgba(245, 158, 11, 0.25);
+            --blue: #38bdf8;
+            --blue-glow: rgba(56, 189, 248, 0.25);
+            --green: #10b981;
+            --wood: #d97706;
         }
         * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
@@ -26,99 +31,203 @@
             flex-direction: column;
         }
         .header {
-            background: linear-gradient(180deg, rgba(39,33,29,0.9) 0%, rgba(26,22,20,0.95) 100%);
-            border-bottom: 1px solid #3d342d;
-            padding: 20px;
+            background: rgba(24, 29, 39, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--card-border);
+            padding: 24px 20px;
             text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
         .logo-title {
             font-size: 32px;
-            font-weight: 800;
-            color: var(--gold);
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-        .subtitle {
-            color: var(--text-muted);
-            font-size: 16px;
-            margin-top: 6px;
-        }
-        .main {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 0 20px;
-            flex: 1;
-        }
-        .hero-card {
-            background: var(--card-bg);
-            border: 1px solid #4a3f36;
-            border-radius: 16px;
-            padding: 40px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-        }
-        .hero-card h2 {
-            font-size: 26px;
-            color: var(--text-light);
-            margin-bottom: 15px;
-        }
-        .hero-card p {
-            color: var(--text-muted);
-            font-size: 17px;
-            max-width: 650px;
-            margin: 0 auto 30px auto;
-        }
-        .btn-play {
+            font-weight: 900;
+            letter-spacing: 2px;
             display: inline-flex;
             align-items: center;
             gap: 12px;
-            background: linear-gradient(135deg, #27ae60 0%, #219653 100%);
-            color: white;
-            padding: 16px 36px;
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .header-sub {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
+        .main {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+        }
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px 20px;
+        }
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: var(--text-light);
+        }
+        .hero p {
             font-size: 18px;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto;
+        }
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 32px;
+            margin-bottom: 60px;
+        }
+        .game-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 36px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 12px 36px rgba(0,0,0,0.4);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .game-card:hover {
+            transform: translateY(-6px);
+        }
+        .card-passwordle {
+            border-top: 4px solid var(--gold);
+        }
+        .card-passwordle:hover {
+            border-color: var(--gold);
+            box-shadow: 0 16px 44px var(--gold-glow);
+        }
+        .card-woodtour {
+            border-top: 4px solid var(--wood);
+        }
+        .card-woodtour:hover {
+            border-color: var(--wood);
+            box-shadow: 0 16px 44px rgba(217, 119, 6, 0.25);
+        }
+        .badge {
+            align-self: flex-start;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 20px;
+            margin-bottom: 18px;
+        }
+        .badge-new {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--gold);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+        .badge-popular {
+            background: rgba(217, 119, 6, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(217, 119, 6, 0.4);
+        }
+        .game-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+        .game-icon {
+            font-size: 44px;
+            line-height: 1;
+        }
+        .game-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-light);
+        }
+        .game-tagline {
+            color: var(--blue);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+        .game-desc {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+        .feature-list {
+            list-style: none;
+            margin-bottom: 30px;
+            flex: 1;
+        }
+        .feature-list li {
+            font-size: 14px;
+            color: #d1d5db;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .feature-bullet {
+            color: var(--gold);
+            font-size: 14px;
+        }
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: auto;
+        }
+        .btn-download {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 14px 24px;
+            font-size: 16px;
             font-weight: 700;
             border-radius: 12px;
             text-decoration: none;
-            box-shadow: 0 4px 15px rgba(39,174,96,0.35);
+            box-shadow: 0 4px 16px rgba(16, 185, 129, 0.3);
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        .btn-play:hover {
+        .btn-download:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(39,174,96,0.5);
+            box-shadow: 0 6px 22px rgba(16, 185, 129, 0.5);
         }
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 20px;
-            margin-top: 40px;
-        }
-        .feature-item {
-            background: #221c19;
-            border: 1px solid #3a312a;
-            border-radius: 12px;
-            padding: 24px;
-            text-align: center;
-        }
-        .feature-icon {
-            font-size: 36px;
-            margin-bottom: 12px;
-        }
-        .feature-item h3 {
-            color: var(--gold);
-            font-size: 18px;
-            margin-bottom: 8px;
-        }
-        .feature-item p {
+        .btn-privacy {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
             color: var(--text-muted);
-            font-size: 14px;
+            border: 1px solid var(--card-border);
+            padding: 10px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-privacy:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-light);
         }
         .footer {
-            background: #141110;
-            border-top: 1px solid #2d2621;
-            padding: 30px 20px;
+            background: #090c10;
+            border-top: 1px solid var(--card-border);
+            padding: 36px 20px;
             text-align: center;
             font-size: 14px;
             color: var(--text-muted);
@@ -126,8 +235,9 @@
         .footer-links {
             display: flex;
             justify-content: center;
-            gap: 24px;
-            margin-bottom: 15px;
+            gap: 28px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
         }
         .footer-links a {
             color: var(--gold);
@@ -137,49 +247,95 @@
         .footer-links a:hover {
             text-decoration: underline;
         }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 28px; }
+            .games-grid { grid-template-columns: 1fr; }
+            .game-card { padding: 28px 20px; }
+        }
     </style>
 </head>
 <body>
     <header class="header">
-        <h1 class="logo-title">🪵 Wood Tour: 3D Block Puzzle</h1>
-        <p class="subtitle">Relaxing 3D Cube & Sliding Wooden Block Puzzle</p>
+        <div class="logo-title">🎮 GameBrand</div>
+        <p class="header-sub">Mobile Game Studio • Crafting Smart & Addictive Puzzle Games</p>
     </header>
 
     <main class="main">
-        <div class="hero-card">
-            <h2>Rotate the 3D Cube & Clear the Path!</h2>
-            <p>Experience a revolutionary 3D puzzle mechanic where you navigate unique wooden vehicles across 6 faces of rotating cubes across world landmarks.</p>
-            <a href="https://play.google.com/store/apps/details?id=com.gamebrand.woodtour" target="_blank" rel="noopener" class="btn-play">
-                ▶ Download on Google Play
-            </a>
-        </div>
+        <section class="hero">
+            <h1>Games That Challenge Your Mind</h1>
+            <p>Welcome to the official portal of GameBrand. Discover our 3D mobile puzzle games designed with precision, tactile mechanics, and hundreds of mind-bending levels.</p>
+        </section>
 
-        <div class="features">
-            <div class="feature-item">
-                <div class="feature-icon">🎲</div>
-                <h3>6-Faced 3D Cube</h3>
-                <p>Rotate the cube freely in 3D space to discover continuous interconnected exit pathways.</p>
+        <section class="games-grid">
+            <!-- GAME 1: PASSWORDLE -->
+            <div class="game-card card-passwordle">
+                <span class="badge badge-new">✨ New Release</span>
+                <div class="game-header">
+                    <div class="game-icon">🔐</div>
+                    <div>
+                        <h2 class="game-title">Passwordle</h2>
+                        <div class="game-tagline">Vault Cracker & Logic Puzzle</div>
+                    </div>
+                </div>
+                <p class="game-desc">
+                    Crack high-security 3D bank vaults using detective logic clues! Turn the cipher wheels, test combinations, and unlock gold safes in this ultimate code-breaking experience.
+                </p>
+                <ul class="feature-list">
+                    <li><span class="feature-bullet">✔</span> <strong>3 Distinct Modes:</strong> Digits (0-9), Words (A-Z), and Hybrid Agent Vaults (A-9).</li>
+                    <li><span class="feature-bullet">✔</span> <strong>1200+ Levels:</strong> From Apprentice Locksmith to Royal Mint Vaults.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>Detective Receipt Clues:</strong> Real-time color-coded hints for precise deductions.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>Daily Vault Challenge:</strong> Fresh daily cipher with streak bonuses.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>Play Offline:</strong> No internet required — play anywhere, anytime.</li>
+                </ul>
+                <div class="card-actions">
+                    <a href="https://play.google.com/store/apps/details?id=com.passwordle.vaultcracker" target="_blank" rel="noopener" class="btn-download">
+                        ▶ Get it on Google Play
+                    </a>
+                    <a href="privacy.html#passwordle" class="btn-privacy">
+                        📄 Privacy Policy
+                    </a>
+                </div>
             </div>
-            <div class="feature-item">
-                <div class="feature-icon">🗺️</div>
-                <h3>World Saga Tour</h3>
-                <p>Over 400+ levels spanning countries with unique procedurally generated scenery and landmarks.</p>
+
+            <!-- GAME 2: WOOD TOUR -->
+            <div class="game-card card-woodtour">
+                <span class="badge badge-popular">🪵 Popular Puzzle</span>
+                <div class="game-header">
+                    <div class="game-icon">🧩</div>
+                    <div>
+                        <h2 class="game-title">Wood Tour</h2>
+                        <div class="game-tagline">3D Block Puzzle & Cube Saga</div>
+                    </div>
+                </div>
+                <p class="game-desc">
+                    Rotate the wooden 3D cube and slide blocks across multiple faces to guide unique vehicles through intricate exit pathways across world landmarks.
+                </p>
+                <ul class="feature-list">
+                    <li><span class="feature-bullet">✔</span> <strong>6-Faced 3D Cube:</strong> Free rotation in 3D space with continuous interconnected paths.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>World Saga Tour:</strong> 400+ handcrafted levels across iconic international landmarks.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>Daily Challenge:</strong> Unique daily 6-faced puzzles, streak rewards, and score cards.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>Zen & Tactile:</strong> Satisfying wooden acoustics, smooth physics, and relaxing gameplay.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>Play Offline:</strong> Enjoy uninterrupted puzzles on the go.</li>
+                </ul>
+                <div class="card-actions">
+                    <a href="https://play.google.com/store/apps/details?id=com.gamebrand.woodtour" target="_blank" rel="noopener" class="btn-download">
+                        ▶ Get it on Google Play
+                    </a>
+                    <a href="privacy.html#woodtour" class="btn-privacy">
+                        📄 Privacy Policy
+                    </a>
+                </div>
             </div>
-            <div class="feature-item">
-                <div class="feature-icon">📅</div>
-                <h3>Daily Challenge</h3>
-                <p>Unique daily 6-faced puzzles, streak rewards, and Wordle-style score cards to share.</p>
-            </div>
-        </div>
+        </section>
     </main>
 
     <footer class="footer">
         <div class="footer-links">
-            <a href="privacy.html">Privacy Policy</a>
+            <a href="privacy.html">Unified Privacy Policy</a>
             <a href="app-ads.txt">app-ads.txt</a>
             <a href="mailto:efefatihaydogan@gmail.com">Contact Support</a>
         </div>
-        <p>&copy; 2026 Wood Tour: 3D Block Puzzle. Developed by Fatih Efe Aydoğan. All rights reserved.</p>
+        <p>&copy; 2026 GameBrand. All rights reserved. Developed by Fatih Efe Aydoğan.</p>
     </footer>
 </body>
 </html>

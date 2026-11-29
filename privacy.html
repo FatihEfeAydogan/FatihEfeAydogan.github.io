@@ -3,107 +3,218 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Wood Tour: 3D Block Puzzle</title>
+    <title>Privacy Policy - GameBrand (Wood Tour & Passwordle)</title>
     <style>
+        :root {
+            --bg-color: #0f1218;
+            --card-bg: #181d27;
+            --card-border: #283040;
+            --text-primary: #e6edf3;
+            --text-secondary: #9ba6b8;
+            --gold: #f59e0b;
+            --blue: #38bdf8;
+            --wood: #d97706;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
             line-height: 1.65;
-            color: #2c3e50;
-            background-color: #f8f9fa;
-            margin: 0;
             padding: 40px 20px;
         }
         .container {
-            max-width: 800px;
+            max-width: 840px;
             margin: 0 auto;
-            background: #ffffff;
-            padding: 40px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 40px 32px;
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
         }
         h1 {
-            color: #2c3e50;
-            border-bottom: 2px solid #eaeaea;
-            padding-bottom: 12px;
-            font-size: 28px;
+            color: var(--gold);
+            font-size: 30px;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 14px;
+        }
+        .nav-pills {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+        .nav-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--card-border);
+            color: var(--text-primary);
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .nav-pill:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+        .app-badge-box {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: 10px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+        .app-badge-box h3 {
+            color: var(--gold);
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .app-badge-box ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .app-badge-box li {
+            font-size: 14px;
+            color: #d1d5db;
+            margin-bottom: 4px;
         }
         h2 {
-            color: #34495e;
-            margin-top: 30px;
+            color: var(--blue);
             font-size: 20px;
+            margin-top: 28px;
+            margin-bottom: 12px;
         }
-        p, li {
+        h3 {
+            color: #f3f5f9;
+            font-size: 17px;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+        p {
+            margin-bottom: 14px;
+            color: #d1d5db;
             font-size: 15px;
-            color: #555;
         }
         ul {
-            padding-left: 20px;
+            margin-left: 24px;
+            margin-bottom: 16px;
+            color: #d1d5db;
+            font-size: 15px;
         }
-        .footer {
-            margin-top: 40px;
-            padding-top: 20px;
-            border-top: 1px solid #eaeaea;
-            font-size: 13px;
-            color: #888;
-            text-align: center;
+        li {
+            margin-bottom: 6px;
         }
         a {
-            color: #2980b9;
+            color: var(--blue);
             text-decoration: none;
         }
         a:hover {
             text-decoration: underline;
         }
+        .highlight-box {
+            background: rgba(56, 189, 248, 0.08);
+            border-left: 4px solid var(--blue);
+            padding: 14px 18px;
+            border-radius: 4px;
+            margin: 18px 0;
+            font-size: 14px;
+        }
+        .footer {
+            margin-top: 40px;
+            border-top: 1px solid var(--card-border);
+            padding-top: 20px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>Privacy Policy</h1>
-        <p><strong>Effective Date:</strong> November 28, 2026</p>
-        <p><strong>Wood Tour: 3D Block Puzzle</strong> ("we", "our", or "us") is committed to protecting your privacy. This Privacy Policy explains how our mobile game collects, uses, and discloses information when you use our application.</p>
+<div class="container">
+    <a href="index.html" class="back-link">← Back to GameBrand Studio</a>
+    <h1>Unified Privacy Policy</h1>
+    <div class="subtitle">Effective Date: November 29, 2026 | Last Updated: November 29, 2026</div>
 
-        <h2>1. Information We Collect</h2>
-        <p>Our game is designed to be played without requiring an account. We do not collect personally identifiable information such as your name, physical address, or phone number directly.</p>
-        <p>However, we may automatically collect certain non-personally identifiable technical data through third-party services:</p>
+    <div class="app-badge-box">
+        <h3>Applicable Applications (Scope)</h3>
+        <p>This Privacy Policy applies to all mobile games developed and published by <strong>Fatih Efe Aydoğan</strong> under the <strong>GameBrand</strong> label, including:</p>
         <ul>
-            <li><strong>Device Information:</strong> Device model, operating system version, unique device identifiers (such as Android Advertising ID), language settings.</li>
-            <li><strong>Gameplay & Performance Data:</strong> Game progress, levels completed, puzzle stats, crash logs, and performance metrics.</li>
+            <li id="passwordle">🔐 <strong>Passwordle: Vault Cracker</strong> (Package ID: <code>com.passwordle.vaultcracker</code>)</li>
+            <li id="woodtour">🪵 <strong>Wood Tour: 3D Block Puzzle</strong> (Package ID: <code>com.gamebrand.woodtour</code>)</li>
         </ul>
-
-        <h2>2. Third-Party Services & Advertising</h2>
-        <p>We use third-party service providers to display advertisements, analyze game performance, and improve user experience:</p>
-        <ul>
-            <li><strong>Google AdMob:</strong> We use Google AdMob to serve in-game advertisements (interstitial and rewarded ads). Google AdMob may use device identifiers and cookies to serve personalized or non-personalized ads according to user consent and applicable regulations. For more information, please visit <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Google Ads Privacy Policy</a>.</li>
-            <li><strong>Unity Technologies:</strong> We build our game using the Unity engine, which may collect diagnostic and performance telemetry to maintain stability. For details, visit <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">Unity Privacy Policy</a>.</li>
-        </ul>
-
-        <h2>3. Children's Privacy (COPPA & GDPR-K Compliance)</h2>
-        <p>Our game is a general-audience casual puzzle game. We do not knowingly collect personal information from children under the age of 13 (or 16 in the European Economic Area). If you are a parent or guardian and believe that your child has provided personal information to us, please contact us immediately, and we will take prompt steps to delete such data.</p>
-
-        <h2>4. Data Storage and Security</h2>
-        <p>Your game progress (unlocked levels, coins, settings, and daily streaks) is stored locally on your device via standard Android local storage mechanisms. We implement industry-standard security measures to safeguard any data transmitted through our third-party SDKs.</p>
-
-        <h2>5. Your Rights (GDPR & CCPA)</h2>
-        <p>Depending on your jurisdiction, you may have the right to:</p>
-        <ul>
-            <li>Opt out of interest-based personalized advertising via your Android device settings (Settings &gt; Google &gt; Ads &gt; Reset or Delete Advertising ID).</li>
-            <li>Request information regarding how your data is processed by contacting us.</li>
-        </ul>
-
-        <h2>6. Changes to This Privacy Policy</h2>
-        <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date. Continued use of the game constitutes acceptance of the updated policy.</p>
-
-        <h2>7. Contact Us</h2>
-        <p>If you have any questions, suggestions, or concerns regarding this Privacy Policy, please contact us at:</p>
-        <p>
-            <strong>Developer:</strong> Fatih Efe Aydoğan<br>
-            <strong>Email:</strong> <a href="mailto:efefatihaydogan@gmail.com">efefatihaydogan@gmail.com</a><br>
-            <strong>Application:</strong> Wood Tour: 3D Block Puzzle
-        </p>
-
-        <div class="footer">
-            &copy; 2026 Wood Tour: 3D Block Puzzle. All rights reserved.
-        </div>
     </div>
+
+    <p>At GameBrand, we respect your privacy and are committed to protecting it. This Privacy Policy informs you of our policies regarding the collection, use, and disclosure of information when you use our mobile games.</p>
+
+    <h2>1. Information We Collect</h2>
+    <p>Our games are designed to be played immediately without requiring user account creation, registration, or logins. We do not directly collect, ask for, or store any personal information such as your real name, email address, physical address, or phone number.</p>
+    <p>However, to provide free gameplay, display ads, and monitor stability, our games integrate third-party software development kits (SDKs) that automatically collect certain technical device data:</p>
+    <ul>
+        <li><strong>Device Identifiers:</strong> Google Play Advertising ID (GAID), IP address, and hardware model.</li>
+        <li><strong>Diagnostic & Performance Data:</strong> Application crash logs, game frame rate metrics, and launch timestamps.</li>
+        <li><strong>Locale & System Data:</strong> Android operating system version, device language, and time zone.</li>
+    </ul>
+
+    <h2>2. Third-Party Service Providers & Advertising</h2>
+    <p>We work with trusted third-party partners to support game functionality and serve in-game advertisements:</p>
+    <div class="highlight-box">
+        <strong>Google AdMob (Google LLC)</strong><br>
+        We use Google AdMob to serve banner, interstitial, and rewarded video ads across both <em>Passwordle</em> and <em>Wood Tour</em>. AdMob may collect and process device advertising identifiers and utilize cookies or similar technologies to deliver personalized or contextual ads in compliance with applicable privacy laws and user consent.<br>
+        <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Learn more about Google Advertising Privacy Policies</a>
+    </div>
+    <div class="highlight-box">
+        <strong>Unity Technologies</strong><br>
+        Our games are built using the Unity game engine. Unity may collect anonymous technical telemetry and performance data to identify bugs, crashes, and performance bottlenecks.<br>
+        <a href="https://unity.com/legal/privacy-policy" target="_blank" rel="noopener">Learn more about Unity Privacy Policy</a>
+    </div>
+
+    <h2>3. Game Progress & Local Storage</h2>
+    <p>All game progression, including unlocked vault levels, high scores, coins, unlocked themes, and sound preferences, are stored strictly on your local device storage. We do not upload your individual game saves to external proprietary servers.</p>
+
+    <h2>4. Children's Privacy (COPPA & GDPR-K Compliance)</h2>
+    <p>Our mobile games are designed for general audiences aged 13 and older (or 16 in the European Economic Area). We do not knowingly solicit or collect personally identifiable information from children under 13. If you believe that a child has provided us with personal information through our third-party ad networks, please contact us immediately, and we will promptly investigate and take corrective action.</p>
+
+    <h2>5. European Users (GDPR Compliance) & California (CCPA)</h2>
+    <p>If you reside in the European Economic Area (EEA), the UK, or California, you are entitled to specific privacy rights:</p>
+    <ul>
+        <li><strong>Opt-Out of Interest-Based Advertising:</strong> You can reset or delete your Advertising ID at any time via your Android device settings (<em>Settings &gt; Google &gt; Ads &gt; Delete advertising ID</em>).</li>
+        <li><strong>No Sale of Personal Data:</strong> We do not sell your personal data to any third party.</li>
+        <li><strong>Right of Access & Deletion:</strong> You can contact us at any time to inquire about data processed through integrated SDKs.</li>
+    </ul>
+
+    <h2>6. Security of Your Information</h2>
+    <p>We value your trust. Any data transmitted to and from third-party advertising and analytics servers is protected using industry-standard secure socket layer (HTTPS / TLS) encryption.</p>
+
+    <h2>7. Changes to This Privacy Policy</h2>
+    <p>We may update this Privacy Policy from time to time. The latest version will always be accessible at this URL with an updated "Effective Date". We encourage you to review this page periodically.</p>
+
+    <h2>8. Contact Information</h2>
+    <p>If you have any questions, concerns, or requests regarding this Privacy Policy or any of our games, please contact us at:</p>
+    <p>
+        <strong>Developer & Studio:</strong> Fatih Efe Aydoğan (GameBrand)<br>
+        <strong>Email:</strong> <a href="mailto:efefatihaydogan@gmail.com">efefatihaydogan@gmail.com</a><br>
+        <strong>Website:</strong> <a href="https://fatihefeaydogan.github.io/">https://fatihefeaydogan.github.io/</a>
+    </p>
+
+    <div class="footer">
+        &copy; 2026 GameBrand. All rights reserved. Developed by Fatih Efe Aydoğan.
+    </div>
+</div>
 </body>
 </html>
