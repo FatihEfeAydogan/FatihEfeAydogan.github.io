@@ -117,6 +117,34 @@
             border-color: var(--wood);
             box-shadow: 0 16px 44px rgba(217, 119, 6, 0.25);
         }
+        .card-blocks {
+            border-top: 4px solid #c8643c;
+        }
+        .card-blocks:hover {
+            border-color: #c8643c;
+            box-shadow: 0 16px 44px rgba(200, 100, 60, 0.25);
+        }
+        .badge-soon {
+            background: rgba(200, 100, 60, 0.15);
+            color: #f0a47e;
+            border: 1px solid rgba(200, 100, 60, 0.4);
+        }
+        .game-icon-img {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+        }
+        .btn-soon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-muted);
+            padding: 14px 24px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 12px;
+        }
         .badge {
             align-self: flex-start;
             font-size: 12px;
@@ -322,6 +350,34 @@
                         ▶ Get it on Google Play
                     </a>
                     <a href="privacy.html#woodtour" class="btn-privacy">
+                        📄 Privacy Policy
+                    </a>
+                </div>
+            </div>
+
+            <!-- GAME 3: BLOCKS! -->
+            <div class="game-card card-blocks" id="blocks">
+                <span class="badge badge-soon">🧱 Coming Soon</span>
+                <div class="game-header">
+                    <img class="game-icon-img" src="blocks-icon.png" alt="Blocks! icon">
+                    <div>
+                        <h2 class="game-title">Blocks!</h2>
+                        <div class="game-tagline">8x8 Block Puzzle</div>
+                    </div>
+                </div>
+                <p class="game-desc">
+                    Drag the pieces onto the board, clear full rows and columns, and chain combos. A warm, relaxing block puzzle with boosters to keep your run alive.
+                </p>
+                <ul class="feature-list">
+                    <li><span class="feature-bullet">✔</span> <strong>Classic Mode:</strong> Leave any time and continue where you left off.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>4 Boosters:</strong> Hammer, bomb, rotate and reroll, plus a pocket for one piece.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>Adventure:</strong> 40 levels, puzzles and a daily challenge.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>9 Languages:</strong> Themes and achievements included.</li>
+                    <li><span class="feature-bullet">✔</span> <strong>Play Offline:</strong> Internet is only needed for optional rewarded ads.</li>
+                </ul>
+                <div class="card-actions">
+                    <span class="btn-soon">Coming soon to Google Play</span>
+                    <a href="blocks-privacy.html" class="btn-privacy">
                         📄 Privacy Policy
                     </a>
                 </div>
